@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SevenNotes — app web</title>
+<meta name="theme-color" content="#09080e">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="assets/icon.png">
+<link rel="stylesheet" href="style.css">
+<style>
+  /* stili extra per l'app */
+  body{background:var(--void);overflow:hidden;height:100vh}
+  .app{
+    display:flex;height:100vh;gap:0;
+  }
+  .sidebar{
+    width:260px;background:var(--panel);border-right:1px solid var(--stroke);
+    display:flex;flex-direction:column;padding:16px;gap:8px;
+  }
+  .sidebar .new{
+    margin-bottom:12px;
+  }
+  .sidebar .list{
+    flex:1;overflow:auto;display:flex;flex-direction:column;gap:4px;
+    padding-right:4px;
+  }
+  .sidebar .list .note{
+    padding:10px 12px;border-radius:12px;border:1px solid var(--stroke);
+    background:rgba(255,255,255,.02);cursor:pointer;font-size:14px;
+  }
+  .sidebar .list .note.active{background:rgba(155,107,255,.12);border-color:rgba(155,107,255,.3)}
+  .sidebar .empty{color:var(--faint);font-size:13px;text-align:center;padding:24px 0;font-style:italic}
+  .editor{
+    flex:1;display:flex;flex-direction:column;min-width:0;padding:24px;
+    background:linear-gradient(180deg,rgba(155,107,255,.04),transparent);
+  }
+  .editor .effetti{
+    position:absolute;top:0;left:0;right:0;bottom:0;pointer-events:none;z-index:0;
+  }
+  .editor .content{
+    position:relative;z-index:1;flex:1;overflow:auto;
+    display:flex;flex-direction:column;gap:16px;
+  }
+  .editor .title{
+    font-size:28px;font-weight:800;letter-spacing:-.02em;
+    background:rgba(0,0,0,.25);border:1px solid var(--stroke);
+    border-radius:14px;padding:12px 16px;width:100%;
+    color:var(--text);
+  }
+  .editor .body{
+    font-size:16px;line-height:1.7;color:var(--dim);
+    background:rgba(0,0,0,.2);border:1px solid var(--stroke);
+    border-radius:14px;padding:12px 16px;width:100%;resize:vertical;min-height:120px;
+  }
+  .toolbar{
+    display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px;
+  }
+  .chip{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:8px 14px;border-radius:999px;font-size:13px;font-weight:700;
+    background:rgba(155,107,255,.14);border:1px solid rgba(155,107,255,.24);
+    cursor:pointer;
+  }
+  .chip:hover{background:rgba(155,107,255,.22)}
+  .chip.active{background:rgba(155,107,255,.28);border-color:var(--violet)}
+  .chip.effect{background:rgba(77,230,247,.14);border-color:rgba(77,230,247,.24)}
+  .chip.effect.active{background:rgba(77,230,247,.24);border-color:var(--cyan)}
+  .chip .ico{font-size:16px}
+  .effect-picker{
+    position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);
+    background:var(--panel);border:1px solid var(--stroke);border-radius:18px;
+    padding:24px;min-width:320px;max-width:90vw;z-index:50;
+    box-shadow:0 20px 60px rgba(0,0,0,.6);
+  }
+  .effect-picker h3{margin:0 0 12px;font-size:16px}
+  .effect-picker .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+  .effect-picker .opt{
+    padding:10px;border-radius:10px;border:1px solid var(--stroke);cursor:pointer;
+    font-size:13px;
+  }
+  .effect-picker .opt:hover{background:rgba(255,255,255,.05)}
+  .effect-picker .opt.active{border-color:var(--violet);background:rgba(155,107,255,.14)}
+  .component-picker{
+    position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);
+    background:var(--panel);border:1px solid var(--stroke);border-radius:18px;
+    padding:24px;min-width:340px;max-width:90vw;z-index:50;
+    box-shadow:0 20px 60px rgba(0,0,0,.6);
+  }
+  .component-picker h3{margin:0 0 12px;font-size:16px}
+  .component-picker textarea{
+    width:100%;min-height:120px;background:#0d0b16;border:1px solid var(--stroke);
+    color:var(--text);border-radius:10px;padding:10px;font-family:ui-monospace,monospace;font-size:13px;
+    resize:vertical;
+  }
+  .component-picker .actions{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+  .close-x{
+    position:absolute;top:10px;right:12px;background:none;border:none;color:var(--dim);
+    font-size:20px;cursor:pointer;
+  }
+  .toast{
+    position:fixed;bottom:20px;left:50%;transform:translateX(-50%);
+    background:var(--panel);border:1px solid var(--stroke);border-radius:999px;
+    padding:10px 18px;font-size:13px;color:var(--dim);z-index:100;
+    box-shadow:0 10px 30px rgba(0,0,0,.5);
+  }
+  .progress-bar{
+    width:100%;height:8px;border-radius:999px;background:rgba(255,255,255,.08);overflow:hidden;
+  }
+  .progress-bar .fill{
+    height:100%;background:linear-gradient(90deg,var(--violet),var(--cyan));
+    transition:width .4s ease; border-radius:999px;
+  }
+  .kv{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:14px}
+  .kv dt{color:var(--faint)}
+  .kv dd{margin:0;color:var(--text)}
+  .quote{
+    border-left:3px solid var(--violet);padding:8px 14px;background:rgba(155,107,255,.06);
+    border-radius:0 10px 10px 0;font-style:italic;color:var(--dim);
+  }
+  .callout{
+    padding:12px 16px;border-radius:12px;border:1px solid rgba(255,209,102,.22);
+    background:rgba(255,209,102,.06);
+  }
+  .callout b{color:#ffd166}
+  .components{
+    display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px;
+  }
+  .components .comp{
+    padding:8px 12px;border-radius:10px;background:rgba(255,255,255,.04);
+    border:1px solid var(--stroke);font-size:13px;cursor:grab;
+  }
+  .components .comp:active{cursor:grabbing}
+  .components .comp.dragging{opacity:.4}
+  .components .comp .ico{font-size:16px}
+  .mini-preview{
+    height:120px;border-radius:12px;background:#0d0b16;border:1px solid var(--stroke);
+    display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative;
+  }
+  .mini-preview canvas{position:absolute;inset:0;width:100%;height:100%}
+  .spinner{
+    width:22px;height:22px;border-radius:50%;
+    border:2px solid rgba(255,255,255,.15);border-top-color:var(--violet);
+    animation:spin 0.8s linear infinite;
+  }
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .empty-note{
+    color:var(--faint);font-size:13px;text-align:center;padding:40px 0;
+  }
+</style>
+</head>
+<body>
+<div class="glow" aria-hidden="true"></div>
+<div class="app">
+  <aside class="sidebar">
+    <button class="btn new" id="newNoteBtn" type="button">Nuova nota</button>
+    <div class="list" id="noteList"></div>
+  </aside>
+  <main class="editor" id="editor">
+    <div class="effetti" id="bgRoot"></div>
+    <div class="content" id="editorContent">
+      <div class="empty-note">Scegli una nota dal menu, o creane una nuova.</div>
+    </div>
+  </main>
+</div>
+
+<div class="toast" id="toast" style="display:none"></div>
+
+<script src="app.js"></script>
+<script src="effectRenderer.js"></script>
+<script src="components.js"></script>
+<script src="ai-client.js"></script>
+<script src="app-core.js"></script>
+</body>
+</html>

@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SevenNotes — note con AI per il web</title>
+<meta name="description" content="SevenNotes: blocchi note per il browser. Scrivi, chiedi all'AI di scrivere, aggiungi effetti animati e trascina dentro componenti già pronti. Tout libre.">
+<meta name="theme-color" content="#09080e">
+<link rel="icon" href="assets/icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="glow" aria-hidden="true"></div>
+<div class="wrap">
+  <nav>
+    <a class="brand" href="#top"><svg width="38" height="38" viewBox="0 0 38 38" aria-hidden="true"><rect width="38" height="38" rx="9" fill="none" stroke="rgba(255,255,255,.09)"/><path d="M11 13h4v12h-4z" fill="currentColor"/><path d="M21 10h10v3H21zm0 7h10v3H21z" fill="currentColor"/></svg>SevenNotes</a>
+    <div class="links">
+      <a href="#funzioni">Funzioni</a>
+      <a href="#galleria">Schermate</a>
+      <a href="#installare">Come si usa</a>
+      <a href="#ai">L'AI</a>
+    </div>
+    <a class="cta" href="#scaricare">Inizia</a>
+  </nav>
+
+  <header class="hero" id="top">
+    <div>
+      <div class="pill"><span class="dot"></span>Browser · Nessun download · AI in italiano</div>
+      <h1>Appunti, ma con i <span class="grad">superpoteri</span>.</h1>
+      <p class="lead">
+        SevenNotes web ti fa scrivere, fare riassunti e liste, chiedere all'AI di scrivere o correggere, e decorare ogni nota con effetti animati. Tutto nell' browser, i dati restano sul tuo computer, la chiave AI non entra mai nella pagina.
+      </p>
+      <div class="actions">
+        <button class="btn" id="openBtn" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 21h16"/></svg>
+          Apri SevenNotes
+        </button>
+        <a class="btn ghost" href="#funzioni">Cosa può fare</a>
+      </div>
+      <div class="meta">
+        <span><b>Versione</b> 7.0</span>
+        <span><b>Sistema</b> qualsiasi browser moderno</span>
+        <span><b>Prezzo</b> gratuito</span>
+      </div>
+    </div>
+    <figure class="shot">
+      <figcaption class="bar" aria-hidden="true"><span></span><span></span><span></span></figcaption>
+      <img src="assets/editor.jpg" alt="L'editor di SevenNotes con una nota e i componenti trascinati" width="100%" loading="eager">
+    </figcaption>
+  </header>
+
+  <section id="funzioni">
+    <p class="eyebrow">Cosa sa fare</p>
+    <h2>Sei cose che rendono le note diverse</h2>
+    <p class="sub">Niente fronzoli: ogni funzione nasce per farti scrivere più in fretta e divertirti di più mentre lo fai.</p>
+    <div class="grid">
+      <div class="card">
+        <div class="ico">✍️</div>
+        <h3>L'AI scrive con te</h3>
+        <p>Chiedi in italiano “scrivimi una nota sui dinosauri” e la nota appare già pronta. Riassumi, migliora, corregge o Continua pure dalla nota che c'è già.</p>
+      </div>
+      <div class="card">
+        <div class="ico">🌊</div>
+        <h3>Effetti veri, animati</h3>
+        <p>Ogni sfondo animato nasce da un piccolo codice che gira in un sandbox: niente rete, file o accesso al sistema. Non è un video, è codice che disegna mentre scrivi.</p>
+      </div>
+      <div class="card">
+        <div class="ico">🧩</div>
+        <h3>Note Components</h3>
+        <p>Checklist, callout, citazioni, tabelle, barre di progresso e coppie chiave-valore. Li chiedi all'AI e li trascini dentro la nota con il mouse.</p>
+      </div>
+      <div class="card">
+        <div class="ico">📄</div>
+        <h3>Una nota, un file</h3>
+        <p>Le note sono file JSON (<code>.enaef</code>); con effetto o componente cambiano nome. Copiali, spostali, mandali a un amico, aprili anche senza SevenNotes.</p>
+      </div>
+      <div class="card">
+        <div class="ico">✅</div>
+        <h3>Le spunte restano</h3>
+        <p>Metti la spunta a una lista, chiudi il browser e riapri: è ancora lì. Tutto viene salvato mentre scrivi, e il Mac non ti chiede nulla.</p>
+      </div>
+      <div class="card">
+        <div class="ico">🔒</div>
+        <h3>I tuoi dati restano tuoi</h3>
+        <p>Le note vivono nella tua cartella del browser. L'AI passa da un servizio protetto: nessuna chiave dentro la pagina, nessun account da creare.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="galleria">
+    <p class="eyebrow">Dentro l'app</p>
+    <h2><span class="grad">Com'è fatta</span></h2>
+    <p class="sub">Scura, colorata, senza distrazioni. Ecco qualche schermata vera, presa dalla versione che apri qui.</p>
+    <div class="gallery">
+      <figure>
+        <img src="assets/editor.jpg" alt="L'editor con una nota scritta e i componenti trascinati" loading="lazy">
+        <figcaption>L'editor: scrivi, trascina i componenti e applica un effetto sotto.</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/components.jpg" alt="La libreria dei componenti" loading="lazy">
+        <figcaption>La libreria dei componenti, creata con l'AI e disposti qui.</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/ai.jpg" alt="La finestra per generare contenuti con l'AI" loading="lazy">
+        <figcaption>Chiedi in italiano e l'AI prepara note, effetti o componenti.</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/effects.jpg" alt="La libreria degli effetti" loading="lazy">
+        <figcaption>Gli effetti pronti: ognuno è un programma che disegna mentre scrivi.</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/menu.jpg" alt="Il menu iniziale di SevenNotes" loading="lazy">
+        <figcaption>Il menu iniziale, per partire subito con una nota nuova o una lista.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="ai">
+    <p class="eyebrow">L'AI</p>
+    <h2>Chi parla, e perché i tuoi dati restano tuoi</h2>
+    <p class="sub">L'AI non vive nella pagina. La pagina parla con un piccolo servizio che ha la chiave, e la chiave non entra mai sul tuo computer.</p>
+    <div class="ai">
+      <div class="ai-card">
+        <div class="ico">🤖</div>
+        <h3>Un servizio separato</h3>
+        <p>La tua pagina chiam incompresa un servizio (Worker) che fa da ponte verso il modello. La chiave API vive solo lì, non nella pagina, non nei cookie, non nel tuo browser.</p>
+      </div>
+      <div class="ai-card">
+        <div class="ico">🗝️</div>
+        <h3>Nessuna chiave nella pagina</h3>
+        <p>La chiamata usa un token client lieve che serve solo a scoraggiare chi clicca a caso; il limite vero è lato servizio. La pagina non può usare il modello da sola.</p>
+      </div>
+      <div class="ai-card">
+        <div class="ico">🌐</div>
+        <h3>Funziona anche offline per scrivere</h3>
+        <p>Vuoi solo scrivere, trascinare, spuntare e salvare? Ci puoi. L'AI serve solo quando chiedi esplicitamente: riassunto, miglioramento, correzione, continuazione o una richiesta tua.</p>
+      </div>
+      <div class="ai-card">
+        <div class="ico">🧪</div>
+        <h3>Richieste limitate, non infinite</h3>
+        <p>Il servizio limita le richieste di fila per non abusare del modello. Se superi il limite, riprova tra un attimo. Non c'è account, non c'è pagamento nascosto nella pagina.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="installare">
+    <p class="eyebrow">Primo avvio</p>
+    <h2>Come si usa</h2>
+    <p class="sub">Non serve installare nulla sul Mac. Apri il sito, clicca “Apri SevenNotes” e parte.</p>
+    <div class="steps">
+      <div class="step">
+        <h3>Apri il sito</h3>
+        <p>Clicca il link di SevenNotes (sul Mac o su un altro dispositivo con un browser moderno).</p>
+      </div>
+      <div class="step">
+        <h3>Apri SevenNotes</h3>
+        <p>Sopra, clicca <kbd>Apri SevenNotes</kbd>: si apre la finestra dell'app dentro questo sito.</p>
+      </div>
+      <div class="step">
+        <h3>Scrivi e chiedi</h3>
+        <p>Scrivi una nota, poi chiedi all'AI di riassumerla, migliorarla o continuarla. Trascina i componenti dove vuoi.</p>
+      </div>
+    </div>
+    <div class="note">
+      <b>Il browser chiede il permesso locale?</b> No: la versione web non legge il disco senza il tuo volere. Se vuoi salvare su disco, usa “Esporta nota” o “Salva su Mac”; le note normali restano comunque nel browser finché non le esposti.
+    </div>
+  </section>
+
+  <section id="scaricare">
+    <div class="download">
+      <div>
+        <p class="eyebrow">Per iniziare</p>
+        <h2>Apri SevenNotes ora</h2>
+        <p>Non serve scaricare nulla per iniziare. Apri il sito, clicca “Apri SevenNotes” e la finestra dell'app appare qui. Se invece preferisci l'app Mac compilata, trovi il download sotto.</p>
+        <button class="btn" id="openBtn2" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 21h16"/></svg>
+          Apri SevenNotes
+        </button>
+      </div>
+      <div>
+        <ul class="facts">
+          <li><span>Versione</span><b>7.0 (web)</b></li>
+          <li><span>Sistema</span><b>Browser moderno</b></li>
+          <li><span>Installazione</span><b>Nessuna</b></li>
+          <li><span>Account</span><b>Nessuno</b></li>
+          <li><span>Prezzo</span><b>Gratuito</b></li>
+        </ul>
+        <div class="integrity">
+          <details>
+            <summary>L'AI e la parità</summary>
+            <p>L'AI non è integrata nella pagina: la pagina parla con un servizio separato. Se quel servizio è giù, puoi comunque scrivere; l'AI è solo un aiuto. Il modello usato è quello del servizio, non una scelta della pagina.</p>
+          </details>
+        </div>
+      </div>
+    </div>
+    <p class="sub" style="margin-top:24px">Se preferisci l'app Mac compilata, scarica lo zip qui sotto e mettila in Applicazioni. Entrambe le versioni guardano gli stessi effetti e componenti.</p>
+    <a class="btn ghost" href="docs/download/SevenNotes-macOS.zip" download>Scarica l'app Mac compilata</a>
+  </section>
+
+  <footer>
+    <span>SevenNotes · fatto per il Mac e per il browser.</span>
+    <span>Le note restano in <a href="#installare">~/Library/Application Support/EasyNote7</a> (app) o nel browser (web).</span>
+  </footer>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
