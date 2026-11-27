@@ -20,7 +20,7 @@
 
   // mostra l'integrità dello zip se presente
   try {
-    fetch('docs/download/SevenNotes-macOS.zip.sha256')
+    fetch('download/SevenNotes-macOS.zip.sha256')
       .then(function (r) { return r.ok ? r.text() : Promise.reject(); })
       .then(function (t) {
         var el = document.getElementById('sha');
